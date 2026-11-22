@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definicija}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Izrek}
+
+\newcommand{\f}{F}
+
+\begin{document}
+\title{Brownovo gibanje}
+\author{Matej Rojec}
+\date{}
+
+\maketitle
+
+Brownovo gibanje (več v \ref{thm:stopped_brownian}) je intuitivno slučajen proces, \cite{karatzas1991brownian} % Sklic na knjigo
+ki predstavlja naključno gibanje delcev v mediju.
+\begin{figure}[ht]
+\includegraphics[scale=0.3]{PerrinPlot2.pdf}
+\centering
+\caption{Reprodukcija slike iz Jean Baptiste Perrin, Mouvement brownien et réalité moléculaire, Ann. de Chimie et de Physique (VIII) 18, 5-114, 1909}
+    % Slika: PerrinPlot2.pdf, velikost scale=0.3
+    % Napis pod sliko: 
+    % Reprodukcija slike iz Jean Baptiste Perrin, \emph{Mouvement brownien et réalité moléculaire}, Ann. de Chimie et de Physique (VIII) 18, 5-114, 1909
+\end{figure}    
+\begin{definition}
+    Standardno Brownovo gibanje \(\{B_t\}_{t \geq 0}\) je slučajen proces z naslednjimi lastnostmi: 
+       \begin{enumerate}
+        \item\(B_0 = 0\).
+        \item Prirastki \(B_{t_n} - B_{t_{n-1}}, B_{t_{n-1}} - B_{t_{n-2}}, \ldots, B_{t_2} - B_{t_1}, B_{t_1} - B_{t_0}\) so neodvisne slučajne spremenljivke, za vsak \(t_0 \leq t_1 \leq \cdots \leq t_{n-1} \leq t_n\).
+        \item Za vsak \(t \geq 0\) in \(h > 0\) velja \(B_{t+h} - B_t \sim \mathcal{N}(0, h)\).
+        \item Funkcija \(t \mapsto B_t\) je zvezna skoraj gotovo.
+        \end{enumerate}
+    % Konec definicije
+\end{definition}
+    Preden zapišemo izrek, definirajmo še pojem časa ustavljanja.
+    
+    \begin{definition}
+    Slučajna spremenljivka \(\tau\) na verjetnostnem prostoru \((\Omega,\f,P)\) z vrednostmi v \(\mathbb{R}^+\)
+    je čas ustavljanja glede na filtracijo \((\f_t)_t\in T\), če velja:.
+    % Konec definicije
+    \end{definition}
+    Zdaj lahko zapišemo izrek \ref{thm:stopped_brownian}. % Sklic na izrek z oznako thm:stopped_brownian
+    
+    % Začetek izreka
+    \begin{theorem}
+    Naj bo \(\{B_t\}_{t \geq 0}\) (standardno) Brownovo gibanje, \(\tau\) čas ustavljanja glede na
+    \((\f_t)_t\geq 0\) in naj velja \(P[\tau<\infty] = 1\).
+    Potem je tudi proces:
+    \[
+    \hat{B} := \{B_{\tau+t} - B_\tau \mid t \geq 0\}
+    \]
+    (standardno) Brownovo gibanje in neodvisen od \(\f_\tau\).
+    \label{thm:stopped_brownian}
+    % Konec izreka
+    \end{theorem}
+
+\bibliographystyle{plain}
+\bibliography{knjiga}
+
+    
+\end{document}
